@@ -112,6 +112,7 @@ a{color:inherit}
 .product h3{font-family:var(--display);font-weight:400;font-size:var(--t-lg);line-height:1.15}
 .product p{color:var(--cocoa-soft);font-size:var(--t-sm)}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts-label{font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cocoa-soft);margin-bottom:-4px}
 .opt{font-size:var(--t-xs);font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid var(--hair);background:#fff;color:var(--cocoa-soft)}
 .opt[aria-pressed="true"]{border-color:var(--magenta);background:var(--blush);color:var(--magenta-ink)}
 .add{
@@ -502,37 +503,42 @@ const IG = "https://www.instagram.com/dolcezzadocess/p/";
 /* price: valor em reais (número). Sem price = valor ainda não informado.
    Fotos que ainda não chegaram mostram a logo até o arquivo ser colocado em img/. */
 const PRODUCTS = [
-  { id:"taca", group:"natal", name:"Taça especial de Natal", price:55, img:"img/taca.jpg", post:"DgV0_zuBc18",
+  { id:"taca-oreo", group:"natal", name:"Taça de Oreo", price:55, img:"img/taca-oreo.webp",
+    alt:"Taça com camadas de creme e Oreo, gotas de chocolate e enfeite dourado de Papai Noel",
+    desc:"Taça com pavê de Oreo, decorada para o Natal." },
+  { id:"taca", group:"natal", name:"Taça especial", price:90, img:"img/taca.jpg", post:"DgV0_zuBc18",
     alt:"Taça de sobremesa em camadas com laço dourado e flores",
-    desc:"Taça de sobremesa em camadas, decorada com laço para o Natal." },
-  { id:"taca-oreo", group:"natal", name:"Taça de Oreo", price:41, img:"img/taca-oreo.jpg",
-    alt:"Taça de sobremesa com Oreo",
-    desc:"Taça de sobremesa com Oreo." },
-  { id:"guirlanda", group:"natal", name:"Guirlanda de brownie", price:120, img:"img/guirlanda.jpg", post:"DgEFSSvty4j",
-    alt:"Brownie em formato de guirlanda com creme, bombons e laço vermelho",
-    desc:"Brownie em guirlanda decorativa, quentinho, para o centro da mesa." },
+    desc:"Taça com pavê e bolacha triturada, decorada para o Natal. Complemento em cima a seu gosto. 1,25 kg." },
+  { id:"pavetone", group:"natal", name:"Taça pavêtone", price:78, img:"img/pavetone.jpg",
+    alt:"Taça de pavê com panetone",
+    desc:"Taça com pavê e panetone, decorada para o Natal. 1,25 kg." },
   { id:"arvore", group:"natal", name:"Brownie em fatia árvore de Natal", price:25, img:"img/arvore.jpg", post:"DgD9oOqjYX7",
     alt:"Fatia de brownie com cobertura verde em formato de árvore de Natal",
-    desc:"Casquinha crocante, cobertura cremosa e clima de Natal em cada mordida." },
-  { id:"gorro", group:"natal", name:"Brownie em fatia gorro de Natal", price:25, img:"img/brownie-gorro.jpg",
-    alt:"Fatia de brownie decorada como gorro de Natal",
-    desc:"Fatia de brownie decorada como um gorro de Natal." },
-  { id:"cookie-nutella", group:"natal", name:"Cookie de Nutella", price:14, img:"img/cookie-nutella.jpg",
-    alt:"Cookie de Nutella",
-    desc:"Cookie com Nutella." },
+    desc:"Fatia de brownie decorada como árvore de Natal." },
+  { id:"gorro", group:"natal", name:"Brownie em fatia gorro de Natal", price:25, img:"img/brownie-gorro.webp",
+    alt:"Fatia de brownie com cobertura vermelha e confeitos brancos em formato de gorro de Papai Noel",
+    desc:"Fatia de brownie decorada como gorro de Natal." },
+  { id:"guirlanda", group:"natal", name:"Brownie em guirlanda", price:120, img:"img/guirlanda.jpg", post:"DgEFSSvty4j",
+    alt:"Brownie em formato de guirlanda com creme, bombons e laço vermelho",
+    desc:"Brownie redondo imitando uma guirlanda, com cobertura de brigadeiro branco, confeitos, brigadeiros gourmet e bombons." },
+  { id:"cookie-nutella", group:"natal", name:"Cookie recheado de Nutella", price:14, img:"img/cookie-nutella.webp",
+    alt:"Cookie partido ao meio mostrando o recheio de Nutella",
+    desc:"Cookie com recheio sabor Nutella." },
   { id:"cookies", group:"natal", name:"Cookie com gotas de chocolate", price:6, img:"img/cookies.jpg", post:"DgD9LkptZDP",
     alt:"Cookies com gotas de chocolate ao lado de um copo de leite",
-    desc:"Aquele cookie quentinho que combina com café, família e espírito natalino." },
-  { id:"travessa", group:"natal", name:"Travessa de pavê", img:"img/pave-travessa.jpg", post:"DgV1LZMpDA5",
+    desc:"Cookie sem recheio, com gotas de chocolate." },
+  { id:"travessa", group:"natal", name:"Pavê em travessa", img:"img/pave-travessa.jpg", post:"DgV1LZMpDA5",
     alt:"Travessa de pavê com cobertura de chocolate e morangos",
-    desc:"A sobremesa que reúne todo mundo em volta da mesa. Também em outras versões.",
-    options:["Uva","Morango"] },
+    desc:"P: 1,01 kg, serve até 5 pessoas. M: 2,01 kg, serve até 10 pessoas.",
+    groups:[ {label:"Tamanho", opts:["P","M"]}, {label:"Sabor", opts:["Uva","Morango","KitKat","Oreo"]} ],
+    prices:{ "P|Uva":50, "P|Morango":50, "P|KitKat":60, "P|Oreo":60,
+             "M|Uva":100, "M|Morango":100, "M|KitKat":120, "M|Oreo":120 } },
   { id:"minipave", group:"natal", name:"Mini pavê", img:"img/mini-pave.jpg", post:"DgV1moLB3FB",
     alt:"Dois mini pavês em potes, um com Oreo e outro com KitKat",
     desc:"A versão individual do pavê.",
     options:["Oreo","KitKat","Uva","Morango"] },
 
-  { id:"cesta-natal", group:"cestas", name:"Cesta de Natal", img:"img/cesta-natal.jpg", post:"DgGesrJNgCa",
+  { id:"cesta-natal", group:"cestas", name:"Cesta natalina", price:145, img:"img/cesta-natal.jpg", post:"DgGesrJNgCa",
     alt:"Cesta de Natal com espumante, castanhas, bombons e doces com laço vermelho",
     desc:"Chegar de mãos cheias, com sabor e espírito natalino, deixa qualquer convite de ceia ainda melhor." },
   { id:"cesta-cafe", group:"cestas", name:"Cesta de café da manhã", price:130, img:"img/cesta-cafe.jpg", post:"DgGeC2JNT79",
@@ -551,10 +557,18 @@ const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
 const cart = [];
 
 const brl = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
-const priceHTML = p => p.price ? `<div class="price">${brl(p.price)}</div>` : "";
+/* options (lista simples de sabores) ou groups (ex.: tamanho + sabor).
+   prices: valor por combinação, chave "Opção|Opção" na ordem dos grupos. */
+PRODUCTS.forEach(p => { if (p.options) p.groups = [{label:"Sabor", opts:p.options}]; });
+const unitPrice = (p, sel) => p.prices ? p.prices[sel.join("|")] : p.price;
+const firstSel = p => (p.groups || []).map(g => g.opts[0]);
+const priceHTML = p => { const v = unitPrice(p, firstSel(p)); return v ? `<div class="price">${brl(v)}</div>` : ""; };
 /* foto que ainda não chegou: mostra a logo no lugar */
 const FALLBACK = `onerror="this.onerror=null;this.src='img/logo.jpg'"`;
-const optsHTML = p => p.options ? `<div class="opts" role="group" aria-label="Sabor de ${esc(p.name)}">${p.options.map((o,i)=>`<button class="opt" aria-pressed="${i===0}">${esc(o)}</button>`).join("")}</div>` : "";
+const optsHTML = p => (p.groups || []).map(g => `
+  ${p.groups.length > 1 ? `<div class="opts-label">${esc(g.label)}</div>` : ""}
+  <div class="opts" role="group" aria-label="${esc(g.label)} de ${esc(p.name)}">${g.opts.map((o,i)=>`<button class="opt" aria-pressed="${i===0}">${esc(o)}</button>`).join("")}</div>`).join("");
+const selected = scope => [...scope.querySelectorAll('.opts')].map(g => g.querySelector('.opt[aria-pressed="true"]').textContent);
 const addHTML = p => `<button class="add" data-id="${p.id}">Adicionar ao pedido</button>`;
 
 /* grade de Natal */
@@ -598,23 +612,26 @@ document.addEventListener("click", e => {
   if (opt) {
     opt.parentElement.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-pressed","false"));
     opt.setAttribute("aria-pressed","true");
+    const scope = opt.closest(".product, .feature"), p = byId[scope.dataset.id];
+    const v = unitPrice(p, selected(scope)), el = scope.querySelector(".price");
+    if (el && v) el.textContent = brl(v);
     return;
   }
   const add = e.target.closest(".add");
   if (add) {
     const scope = add.closest(".product, .feature");
-    const option = scope.querySelector('.opt[aria-pressed="true"]')?.textContent || "";
-    addToCart(add.dataset.id, option);
+    const sel = selected(scope);
+    addToCart(add.dataset.id, sel.join(" · "), unitPrice(byId[add.dataset.id], sel));
     add.classList.add("done"); add.textContent = "Adicionado ✓";
     clearTimeout(add._t);
     add._t = setTimeout(() => { add.classList.remove("done"); add.textContent = "Adicionar ao pedido"; }, 1400);
   }
 });
 
-function addToCart(id, option){
+function addToCart(id, option, price){
   const key = id + "|" + option;
   const f = cart.find(c => c.key === key);
-  f ? f.qty++ : cart.push({key, id, option, qty:1});
+  f ? f.qty++ : cart.push({key, id, option, price, qty:1});
   const bag = $("#bag"); bag.classList.remove("bump"); void bag.offsetWidth; bag.classList.add("bump");
   render();
 }
@@ -635,7 +652,7 @@ function render(){
     const p = byId[c.id];
     const row = document.createElement("div");
     row.className = "line";
-    const sub = [c.option, p.price ? brl(p.price * c.qty) : "valor a confirmar"].filter(Boolean).join(", ");
+    const sub = [c.option, c.price ? brl(c.price * c.qty) : "valor a confirmar"].filter(Boolean).join(", ");
     row.innerHTML = `<img src="${p.img}" alt="" ${FALLBACK}>
       <div class="nm">${esc(p.name)}<small>${esc(sub)}</small></div>
       <div class="qty"><button aria-label="Tirar um">−</button><span>${c.qty}</span><button aria-label="Pôr mais um">+</button></div>`;
@@ -654,7 +671,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
 
 function totals(){
   let sum = 0, pending = false;
-  cart.forEach(c => { const p = byId[c.id]; p.price ? sum += p.price * c.qty : pending = true; });
+  cart.forEach(c => { c.price ? sum += c.price * c.qty : pending = true; });
   return {sum, pending};
 }
 /* prazos informados pela Dolcezza */
@@ -675,7 +692,7 @@ function updateLink(){
   let msg = `Oi, Dolcezza! Quero encomendar para o ${ocasiao}:\n\n`;
   cart.forEach(c => {
     const p = byId[c.id];
-    msg += `${c.qty}x ${p.name}${c.option ? " (" + c.option + ")" : ""}: ${p.price ? brl(p.price * c.qty) : "valor a confirmar"}\n`;
+    msg += `${c.qty}x ${p.name}${c.option ? " (" + c.option + ")" : ""}: ${c.price ? brl(c.price * c.qty) : "valor a confirmar"}\n`;
   });
   const t = totals();
   msg += `\nTotal: ${brl(t.sum)}${t.pending ? " + itens com valor a confirmar" : ""}`;
