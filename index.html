@@ -223,6 +223,39 @@ footer nav a:hover{border-color:var(--bubblegum)}
 .send svg{width:20px;height:20px}
 
 
+/* ---------- preços ---------- */
+.price{font-weight:800;color:var(--magenta-ink);font-size:var(--t-md);white-space:nowrap}
+.f-txt .price{font-size:var(--t-lg);margin-top:6px}
+.gifts .f-txt .price{color:var(--cocoa)}
+
+/* ---------- prazos ---------- */
+.prazos{background:var(--blush)}
+.deadlines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.dl{background:var(--paper);border-radius:24px;padding:clamp(22px,3vw,32px)}
+.dl h3{font-family:var(--display);font-weight:400;font-size:var(--t-xl);color:var(--magenta);line-height:1.1;margin-bottom:14px}
+.dl h3 .gold{color:var(--gold);font-size:.6em;vertical-align:middle}
+.dl dl{display:grid;gap:14px}
+.dl dl div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:12px;border-top:1px dashed var(--hair)}
+.dl dt{color:var(--cocoa-soft);font-weight:700}
+.dl dd{font-family:var(--display);font-size:clamp(1.75rem,3.2vw,2.25rem);line-height:1;color:var(--cocoa);white-space:nowrap;text-align:right}
+.dl dd small{display:block;font-family:var(--body);font-size:var(--t-sm);font-weight:700;color:var(--magenta-ink);margin-top:4px}
+@media(max-width:700px){.deadlines{grid-template-columns:1fr}}
+
+/* ---------- painel: escolhas e total ---------- */
+.seg{border:0;display:grid;gap:6px}
+.seg legend{font-size:var(--t-sm);font-weight:700;margin-bottom:6px;padding:0}
+.seg-row{display:flex;gap:8px}
+.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0}
+.seg span{display:block;text-align:center;padding:11px 8px;border:1.5px solid var(--hair);border-radius:12px;background:#fff;font-weight:700;cursor:pointer;transition:all .15s}
+.seg input:checked + span{border-color:var(--magenta);background:var(--blush);color:var(--magenta-ink)}
+.seg input:focus-visible + span{outline:3px solid var(--magenta);outline-offset:2px}
+.hint{font-size:var(--t-xs);color:var(--cocoa-soft);margin-top:2px}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:10px}
+.total span{font-weight:700}
+.total b{font-family:var(--display);font-weight:400;font-size:1.75rem;color:var(--cocoa)}
+.total small{flex-basis:100%;font-size:var(--t-xs);color:var(--cocoa-soft)}
+
 /* ================= animações e detalhes ================= */
 /* faixa corrida */
 .strip{overflow:hidden;padding:9px 0;text-align:left}
@@ -293,10 +326,10 @@ footer nav a:hover{border-color:var(--bubblegum)}
 </head>
 <body>
 
-<div class="strip" role="note" aria-label="Encomendas de Natal abertas. Os mesmos doces também saem para o Ano Novo, com outra decoração.">
+<div class="strip" role="note" aria-label="Pedidos de Natal até 20/12. Pedidos de Ano Novo até 25/12. Entrega ou retirada.">
   <div class="ticker" aria-hidden="true">
-    <div class="group"><span><b>Encomendas de Natal abertas</b></span><i>✦</i><span>Também para o Ano Novo, com outra decoração</span><i>✦</i><span>Sob encomenda em Estância Velha (RS)</span><i>✦</i><span>Peça pelo WhatsApp</span><i>✦</i></div>
-    <div class="group"><span><b>Encomendas de Natal abertas</b></span><i>✦</i><span>Também para o Ano Novo, com outra decoração</span><i>✦</i><span>Sob encomenda em Estância Velha (RS)</span><i>✦</i><span>Peça pelo WhatsApp</span><i>✦</i></div>
+    <div class="group"><span><b>Pedidos de Natal até 20/12</b></span><i>✦</i><span><b>Pedidos de Ano Novo até 25/12</b></span><i>✦</i><span>Entrega ou retirada</span><i>✦</i><span>Sob encomenda em Estância Velha (RS)</span><i>✦</i><span>Peça pelo WhatsApp</span><i>✦</i></div>
+    <div class="group"><span><b>Pedidos de Natal até 20/12</b></span><i>✦</i><span><b>Pedidos de Ano Novo até 25/12</b></span><i>✦</i><span>Entrega ou retirada</span><i>✦</i><span>Sob encomenda em Estância Velha (RS)</span><i>✦</i><span>Peça pelo WhatsApp</span><i>✦</i></div>
   </div>
 </div>
 
@@ -304,6 +337,7 @@ footer nav a:hover{border-color:var(--bubblegum)}
   <div class="wrap">
     <a class="brand" href="#topo" aria-label="Dolcezza Doces, início"><img src="img/logo.jpg" alt="" width="150" height="150"><span>Dolcezza</span></a>
     <nav class="nav" aria-label="Seções">
+      <a href="#prazos">Prazos</a>
       <a href="#natal">Natal</a>
       <a href="#cestas">Cestas</a>
       <a href="#ano-todo">O ano todo</a>
@@ -330,6 +364,32 @@ footer nav a:hover{border-color:var(--bubblegum)}
       <div class="arch"><img src="img/guirlanda.jpg" alt="Brownie em formato de guirlanda com creme, bombons, confeitos e laço vermelho" width="1184" height="1184"></div>
       <div class="coin"><img src="img/taca.jpg" alt="Taça de Natal com laço dourado" width="1136" height="1136"></div>
       <span class="sp sp1" aria-hidden="true">✦</span><span class="sp sp2" aria-hidden="true">✦</span><span class="sp sp3" aria-hidden="true">✦</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec prazos" id="prazos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="display">Natal e Ano Novo</h2>
+      <p>Todas as encomendas e doces feitos para o Natal também podem ser encomendados para o Ano Novo. O que muda é apenas o design e a decoração dos doces.</p>
+    </div>
+    <div class="deadlines">
+      <article class="dl">
+        <h3>Natal <span class="gold" aria-hidden="true">✦</span></h3>
+        <dl>
+          <div><dt>Pedidos até</dt><dd>20/12</dd></div>
+          <div><dt>Entrega ou retirada até</dt><dd>24/12</dd></div>
+        </dl>
+      </article>
+      <article class="dl">
+        <h3>Ano Novo <span class="gold" aria-hidden="true">✦</span></h3>
+        <dl>
+          <div><dt>Pedidos até</dt><dd>25/12</dd></div>
+          <div><dt>Entrega no dia</dt><dd>30/12 <small>até as 12h</small></dd></div>
+          <div><dt>Retirada até</dt><dd>30/12</dd></div>
+        </dl>
+      </article>
     </div>
   </div>
 </section>
@@ -363,8 +423,8 @@ footer nav a:hover{border-color:var(--bubblegum)}
     <div class="sec-head"><h2 class="display">Como encomendar</h2></div>
     <ol class="steps">
       <li><h3>Escolha os doces</h3><p>Toque em Adicionar ao pedido nos doces e cestas que você quer. Escolha o sabor quando houver opções.</p></li>
-      <li><h3>Envie pelo WhatsApp</h3><p>Abra o pedido, coloque seu nome e a data e toque em Enviar. A mensagem chega pronta para a Dolcezza.</p></li>
-      <li><h3>Combine os detalhes</h3><p>Data, retirada e o que mais precisar, direto na conversa com a Dolcezza.</p></li>
+      <li><h3>Envie pelo WhatsApp</h3><p>Abra o pedido, escolha Natal ou Ano Novo, entrega ou retirada e a data, e toque em Enviar. A mensagem chega pronta para a Dolcezza, com o total.</p></li>
+      <li><h3>Combine os detalhes</h3><p>Endereço, horário e o que mais precisar, direto na conversa com a Dolcezza.</p></li>
     </ol>
   </div>
 </section>
@@ -399,12 +459,27 @@ footer nav a:hover{border-color:var(--bubblegum)}
   <div class="panel-body">
     <div id="lines"></div>
     <div class="fields" id="fields">
+      <fieldset class="seg">
+        <legend>Para qual festa</legend>
+        <div class="seg-row">
+          <label><input type="radio" name="ocasiao" value="Natal" checked><span>Natal</span></label>
+          <label><input type="radio" name="ocasiao" value="Ano Novo"><span>Ano Novo</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="seg">
+        <legend>Como receber</legend>
+        <div class="seg-row">
+          <label><input type="radio" name="receber" value="Entrega" checked><span>Entrega</span></label>
+          <label><input type="radio" name="receber" value="Retirada"><span>Retirada</span></label>
+        </div>
+      </fieldset>
+      <div class="field"><label for="data">Para qual dia</label><input id="data" type="date"><p class="hint" id="prazoHint"></p></div>
       <div class="field"><label for="nome">Seu nome</label><input id="nome" autocomplete="name"></div>
-      <div class="field"><label for="data">Para qual dia</label><input id="data" type="date"></div>
-      <div class="field"><label for="obs">Observações</label><textarea id="obs" rows="3" placeholder="Decoração de Natal ou Ano Novo, alergias, outro detalhe"></textarea></div>
+      <div class="field"><label for="obs">Observações</label><textarea id="obs" rows="3" placeholder="Endereço de entrega, alergias, outro detalhe"></textarea></div>
     </div>
   </div>
   <div class="panel-foot">
+    <div class="total" id="total" hidden></div>
     <p>Ao enviar, o WhatsApp abre com a mensagem pronta.</p>
     <a class="send" id="send" href="https://wa.me/5551997581831" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
@@ -424,19 +499,30 @@ footer nav a:hover{border-color:var(--bubblegum)}
 const WHATSAPP = "5551997581831";
 const IG = "https://www.instagram.com/dolcezzadocess/p/";
 
+/* price: valor em reais (número). Sem price = valor ainda não informado.
+   Fotos que ainda não chegaram mostram a logo até o arquivo ser colocado em img/. */
 const PRODUCTS = [
-  { id:"taca", group:"natal", name:"Taça especial de Natal", img:"img/taca.jpg", post:"DgV0_zuBc18",
+  { id:"taca", group:"natal", name:"Taça especial de Natal", price:55, img:"img/taca.jpg", post:"DgV0_zuBc18",
     alt:"Taça de sobremesa em camadas com laço dourado e flores",
     desc:"Taça de sobremesa em camadas, decorada com laço para o Natal." },
-  { id:"guirlanda", group:"natal", name:"Brownie natalino em guirlanda", img:"img/guirlanda.jpg", post:"DgEFSSvty4j",
+  { id:"taca-oreo", group:"natal", name:"Taça de Oreo", price:41, img:"img/taca-oreo.jpg",
+    alt:"Taça de sobremesa com Oreo",
+    desc:"Taça de sobremesa com Oreo." },
+  { id:"guirlanda", group:"natal", name:"Guirlanda de brownie", price:120, img:"img/guirlanda.jpg", post:"DgEFSSvty4j",
     alt:"Brownie em formato de guirlanda com creme, bombons e laço vermelho",
     desc:"Brownie em guirlanda decorativa, quentinho, para o centro da mesa." },
-  { id:"arvore", group:"natal", name:"Brownie árvore de Natal", img:"img/arvore.jpg", post:"DgD9oOqjYX7",
+  { id:"arvore", group:"natal", name:"Brownie em fatia árvore de Natal", price:25, img:"img/arvore.jpg", post:"DgD9oOqjYX7",
     alt:"Fatia de brownie com cobertura verde em formato de árvore de Natal",
     desc:"Casquinha crocante, cobertura cremosa e clima de Natal em cada mordida." },
-  { id:"cookies", group:"natal", name:"Cookies", img:"img/cookies.jpg", post:"DgD9LkptZDP",
+  { id:"gorro", group:"natal", name:"Brownie em fatia gorro de Natal", price:25, img:"img/brownie-gorro.jpg",
+    alt:"Fatia de brownie decorada como gorro de Natal",
+    desc:"Fatia de brownie decorada como um gorro de Natal." },
+  { id:"cookie-nutella", group:"natal", name:"Cookie de Nutella", price:14, img:"img/cookie-nutella.jpg",
+    alt:"Cookie de Nutella",
+    desc:"Cookie com Nutella." },
+  { id:"cookies", group:"natal", name:"Cookie com gotas de chocolate", price:6, img:"img/cookies.jpg", post:"DgD9LkptZDP",
     alt:"Cookies com gotas de chocolate ao lado de um copo de leite",
-    desc:"Cookie com gotas de chocolate que combina com café, família e espírito natalino." },
+    desc:"Aquele cookie quentinho que combina com café, família e espírito natalino." },
   { id:"travessa", group:"natal", name:"Travessa de pavê", img:"img/pave-travessa.jpg", post:"DgV1LZMpDA5",
     alt:"Travessa de pavê com cobertura de chocolate e morangos",
     desc:"A sobremesa que reúne todo mundo em volta da mesa. Também em outras versões.",
@@ -449,7 +535,7 @@ const PRODUCTS = [
   { id:"cesta-natal", group:"cestas", name:"Cesta de Natal", img:"img/cesta-natal.jpg", post:"DgGesrJNgCa",
     alt:"Cesta de Natal com espumante, castanhas, bombons e doces com laço vermelho",
     desc:"Chegar de mãos cheias, com sabor e espírito natalino, deixa qualquer convite de ceia ainda melhor." },
-  { id:"cesta-cafe", group:"cestas", name:"Cesta de café da manhã", img:"img/cesta-cafe.jpg", post:"DgGeC2JNT79",
+  { id:"cesta-cafe", group:"cestas", name:"Cesta de café da manhã", price:130, img:"img/cesta-cafe.jpg", post:"DgGeC2JNT79",
     alt:"Cesta de café da manhã com suco, café, frutas, flores e doces",
     desc:"Para começar o dia de Natal com afeto, gratidão e delícias feitas para aquecer o coração." },
 
@@ -464,15 +550,20 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
 const cart = [];
 
+const brl = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+const priceHTML = p => p.price ? `<div class="price">${brl(p.price)}</div>` : "";
+/* foto que ainda não chegou: mostra a logo no lugar */
+const FALLBACK = `onerror="this.onerror=null;this.src='img/logo.jpg'"`;
 const optsHTML = p => p.options ? `<div class="opts" role="group" aria-label="Sabor de ${esc(p.name)}">${p.options.map((o,i)=>`<button class="opt" aria-pressed="${i===0}">${esc(o)}</button>`).join("")}</div>` : "";
 const addHTML = p => `<button class="add" data-id="${p.id}">Adicionar ao pedido</button>`;
 
 /* grade de Natal */
 $("#grid-natal").innerHTML = PRODUCTS.filter(p => p.group === "natal").map(p => `
   <article class="product" data-id="${p.id}">
-    <div class="ph"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy" width="600" height="600"></div>
+    <div class="ph"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy" width="600" height="600" ${FALLBACK}></div>
     <div class="body">
       <h3>${esc(p.name)}</h3>
+      ${priceHTML(p)}
       <p>${esc(p.desc)}</p>
       ${optsHTML(p)}
       ${addHTML(p)}
@@ -482,9 +573,10 @@ $("#grid-natal").innerHTML = PRODUCTS.filter(p => p.group === "natal").map(p => 
 /* blocos editoriais */
 const feature = p => `
   <article class="feature" data-id="${p.id}">
-    <div class="f-ph"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy" width="800" height="800"></div>
+    <div class="f-ph"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy" width="800" height="800" ${FALLBACK}></div>
     <div class="f-txt">
       <h3>${esc(p.name)}</h3>
+      ${priceHTML(p)}
       <blockquote>${esc(p.desc)}</blockquote>
       ${optsHTML(p)}
       ${addHTML(p)}
@@ -532,6 +624,9 @@ function render(){
   $("#send").setAttribute("aria-disabled", n === 0 ? "true" : "false");
   updateLink();
   $("#fields").hidden = n === 0;
+  const t = totals();
+  $("#total").hidden = n === 0;
+  $("#total").innerHTML = `<span>Total</span><b>${brl(t.sum)}</b>${t.pending ? `<small>+ itens com valor a confirmar pela Dolcezza</small>` : ""}`;
   const box = $("#lines");
   if (!n){ box.innerHTML = `<p class="empty">Seu pedido está vazio. <a href="#natal" id="goMenu">Escolha os doces</a> e toque em Adicionar ao pedido.</p>`;
     $("#goMenu").onclick = closePanel; return; }
@@ -540,8 +635,9 @@ function render(){
     const p = byId[c.id];
     const row = document.createElement("div");
     row.className = "line";
-    row.innerHTML = `<img src="${p.img}" alt="">
-      <div class="nm">${esc(p.name)}${c.option ? `<small>${esc(c.option)}</small>` : ""}</div>
+    const sub = [c.option, p.price ? brl(p.price * c.qty) : "valor a confirmar"].filter(Boolean).join(", ");
+    row.innerHTML = `<img src="${p.img}" alt="" ${FALLBACK}>
+      <div class="nm">${esc(p.name)}<small>${esc(sub)}</small></div>
       <div class="qty"><button aria-label="Tirar um">−</button><span>${c.qty}</span><button aria-label="Pôr mais um">+</button></div>`;
     const [minus, plus] = row.querySelectorAll("button");
     minus.onclick = () => { if (--c.qty <= 0) cart.splice(i, 1); render(); };
@@ -556,16 +652,43 @@ $("#bag").onclick = openPanel;
 $("#close").onclick = closePanel; $("#scrim").onclick = closePanel;
 addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
 
+function totals(){
+  let sum = 0, pending = false;
+  cart.forEach(c => { const p = byId[c.id]; p.price ? sum += p.price * c.qty : pending = true; });
+  return {sum, pending};
+}
+/* prazos informados pela Dolcezza */
+const YEAR = new Date().getFullYear();
+const OCASIOES = {
+  "Natal":    {max:`${YEAR}-12-24`, hint:"Pedidos de Natal até 20/12. Entrega ou retirada até 24/12."},
+  "Ano Novo": {max:`${YEAR}-12-30`, hint:"Pedidos de Ano Novo até 25/12. Entrega no dia 30/12 até as 12h, ou retirada até 30/12."}
+};
+const val = name => document.querySelector(`input[name="${name}"]:checked`)?.value || "";
+function syncOcasiao(){
+  const o = OCASIOES[val("ocasiao")];
+  $("#prazoHint").textContent = o.hint;
+  $("#data").max = o.max;
+}
 function updateLink(){
   const nome = $("#nome").value.trim(), data = $("#data").value, obs = $("#obs").value.trim();
-  let msg = "Oi, Dolcezza! Quero encomendar:\n\n";
-  cart.forEach(c => { msg += `${c.qty}x ${byId[c.id].name}${c.option ? " (" + c.option + ")" : ""}\n`; });
+  const ocasiao = val("ocasiao"), receber = val("receber");
+  let msg = `Oi, Dolcezza! Quero encomendar para o ${ocasiao}:\n\n`;
+  cart.forEach(c => {
+    const p = byId[c.id];
+    msg += `${c.qty}x ${p.name}${c.option ? " (" + c.option + ")" : ""}: ${p.price ? brl(p.price * c.qty) : "valor a confirmar"}\n`;
+  });
+  const t = totals();
+  msg += `\nTotal: ${brl(t.sum)}${t.pending ? " + itens com valor a confirmar" : ""}`;
+  msg += `\nDecoração: ${ocasiao}`;
+  msg += `\n${receber}`;
+  if (data) msg += ` no dia ${data.split("-").reverse().join("/")}`;
   if (nome) msg += `\nNome: ${nome}`;
-  if (data) msg += `\nPara o dia: ${data.split("-").reverse().join("/")}`;
   if (obs)  msg += `\nObservações: ${obs}`;
   $("#send").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 }
 ["nome","data","obs"].forEach(id => $("#" + id).addEventListener("input", updateLink));
+document.querySelectorAll('input[name="ocasiao"], input[name="receber"]').forEach(r => r.addEventListener("change", () => { syncOcasiao(); updateLink(); }));
+syncOcasiao();
 render();
 </script>
 <script>
@@ -586,6 +709,7 @@ render();
   const groups = [
     [...document.querySelectorAll("#grid-natal .product")],
     [...document.querySelectorAll(".feature")],
+    [...document.querySelectorAll(".dl")],
     [...document.querySelectorAll(".steps li")],
     [...document.querySelectorAll(".insta-grid a")],
     [...document.querySelectorAll(".sec-head")]
