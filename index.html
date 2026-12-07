@@ -527,16 +527,12 @@ const PRODUCTS = [
   { id:"cookies", group:"natal", name:"Cookie com gotas de chocolate", price:6, img:"img/cookies.jpg", post:"DgD9LkptZDP",
     alt:"Cookies com gotas de chocolate ao lado de um copo de leite",
     desc:"Cookie sem recheio, com gotas de chocolate." },
-  { id:"travessa", group:"natal", name:"Pavê em travessa", img:"img/pave-travessa.jpg", post:"DgV1LZMpDA5",
-    alt:"Travessa de pavê com cobertura de chocolate e morangos",
+  { id:"travessa", group:"natal", name:"Pavê em travessa", img:"img/pave-travessa.webp", post:"DgV1LZMpDA5",
+    alt:"Pavê em travessa redonda com cobertura de chocolate, Oreo triturado e três biscoitos Oreo",
     desc:"P: 1,01 kg, serve até 5 pessoas. M: 2,01 kg, serve até 10 pessoas.",
     groups:[ {label:"Tamanho", opts:["P","M"]}, {label:"Sabor", opts:["Uva","Morango","KitKat","Oreo"]} ],
     prices:{ "P|Uva":50, "P|Morango":50, "P|KitKat":60, "P|Oreo":60,
              "M|Uva":100, "M|Morango":100, "M|KitKat":120, "M|Oreo":120 } },
-  { id:"minipave", group:"natal", name:"Mini pavê", img:"img/mini-pave.jpg", post:"DgV1moLB3FB",
-    alt:"Dois mini pavês em potes, um com Oreo e outro com KitKat",
-    desc:"A versão individual do pavê.",
-    options:["Oreo","KitKat","Uva","Morango"] },
 
   { id:"cesta-natal", group:"cestas", name:"Cesta natalina", price:145, img:"img/cesta-natal.jpg", post:"DgGesrJNgCa",
     alt:"Cesta de Natal com espumante, castanhas, bombons e doces com laço vermelho",
@@ -601,7 +597,7 @@ $("#feat-ano").innerHTML = `<div class="sec-head"><h2 class="display">O ano todo
   PRODUCTS.filter(p => p.group === "ano").map(feature).join("");
 
 /* grade do Instagram */
-$("#insta").innerHTML = ["guirlanda","cesta-natal","minipave","arvore","oreo","cookies"].map(id => {
+$("#insta").innerHTML = ["guirlanda","cesta-natal","taca","arvore","oreo","cookies"].map(id => {
   const p = byId[id];
   return `<a href="${IG + p.post}/" target="_blank" rel="noopener" aria-label="Ver post: ${esc(p.name)}"><img src="${p.img}" alt="" loading="lazy" width="300" height="300"></a>`;
 }).join("");
